@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doğan Mühendislik Ofisi</title>
+<meta name="apple-mobile-web-app-title" content="Müh. Ofisi">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1e2840">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--navy:#1e2840;--panel:#243050;--ink:#e8ecf4;--mute:#9aa6bd;--cream:#e8dcc0;--red:#c8463c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--navy);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:760px;margin:0 auto;padding:28px 18px 40px}
+h1{font-size:30px;line-height:1.1;margin:0 0 6px;letter-spacing:.01em}
+p{margin:0 0 14px;color:var(--mute)}
+.shot{display:block;width:100%;border-radius:12px;image-rendering:pixelated;border:2px solid #3b4a70;margin:18px 0}
+a.go{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:18px;border-radius:10px}
+a.go:focus-visible{outline:3px solid #5fd1ff;outline-offset:2px}
+.card{background:var(--panel);border-radius:10px;padding:14px 16px;margin-top:16px}
+.card b{color:var(--ink)}
+ol{margin:6px 0 0;padding-left:20px;color:var(--mute)}
+small{color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Doğan Mühendislik Ofisi</h1>
+  <p>Şartname inceleyen sanal mühendislik ofisim: İç Satış, Teknik Kalite, Genel Müdür, Finans ve Oyun Geliştiricisi.</p>
+  <a class="go" href="https://claude.ai/artifact/GnYGW3JEFT3bqnsGLi6hY1">Ofisi aç</a>
+  <img class="shot" src="assets/office.png" alt="İzometrik piksel ofis: çalışanlar masalarında, durum baloncukları">
+  <div class="card"><b>iPhone'da ana ekrana ekle</b>
+    <ol><li>Bu sayfayı Safari'de aç.</li><li>Paylaş → Ana Ekrana Ekle.</li><li>Simgeye dokununca bu sayfa, "Ofisi aç" ile claude.ai'deki ofis açılır.</li></ol>
+  </div>
+  <div class="card"><b>Not</b><p style="margin:6px 0 0">Ofis claude.ai içinde çalışır ve yalnız sahibine açıktır; bu sayfa yalnız bir kısayoldur. <code>src/</code> klasörü kaynak kodun yedeğidir ve tek başına yapay zekâ, kayıt veya indirme işlevi taşımaz. Örnek belgeler kurgusaldır.</p></div>
+  <p style="margin-top:18px"><small>Sürüm bilgisi: <span id="v">-</span></small></p>
+</main>
+<script>fetch('version.json').then(r=>r.json()).then(v=>{document.getElementById('v').textContent=v.version+' · '+v.date}).catch(()=>{})</script>
+</body>
+</html>

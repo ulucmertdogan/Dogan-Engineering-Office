@@ -1,0 +1,33 @@
+[
+ {
+  "label": "ES-01 End suction RFQ",
+  "dir": "ES-01_End_Suction_RFQ",
+  "files": [
+   "MIZ-CW3-MEC-SPC-0412_RevB_Specification.pdf",
+   "MIZ-CW3-PRO-DS-0101_Rev1_Process_Datasheet.pdf",
+   "MIZ-CW3-BOQ-0301_Rev0_BOQ.xlsx",
+   "Norvia_NVE80-250_Datasheet.pdf"
+  ]
+ },
+ {
+  "label": "FP-01 Yangın pompası",
+  "dir": "FP-01_Fire_Pump",
+  "files": [
+   "ALP-W4-FP-SPC-0210_RevC_Specification.pdf",
+   "ALP-W4-FP-BOQ-0220_RevB_BOQ.xlsx",
+   "Listing_Directory_Extract_Norvia.pdf",
+   "Norvia_FSC6x8-17_Fire_Pump_Submittal.pdf"
+  ]
+ },
+ {
+  "label": "VT-01 Dikey türbin",
+  "dir": "VT-01_Vertical_Turbine",
+  "files": [
+   "KRW-PS2-MEC-SPC-0105_RevA_Specification.pdf",
+   "KRW-PS2-MEC-DS-0106_Rev0_Datasheet.pdf",
+   "KRW-PS2-BOQ-0110_Rev0_BOQ.xlsx",
+   "Norvia_VTN350_Datasheet.pdf",
+   "PS2-M-0231_Existing_GA_Drawing_scan.pdf"
+  ]
+ }
+]

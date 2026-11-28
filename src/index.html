@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doğan Mühendislik Ofisi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working engineering office - calm, exact, a little playful in the room itself, strict in the paperwork.
+   IDEA: the office floor is the dashboard; every desk shows its real job state; paperwork opens like a binder on the bench.
+   PICTURE: isometric pixel office (canvas) - the live state of the pipeline.
+   COLOUR and TYPE: night-navy floor + panel blue, cream CRTs, one red accent for decisions; Pixelify Sans for signage, IBM Plex for work.
+   LAYOUT: office left, project/character panel right; wide workspace overlays for long tables; stacks on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef1f6,#121826);--panel:light-dark(#ffffff,#1b2335);--ink:light-dark(#141a26,#e8ecf4);--mute:light-dark(#5b6578,#9aa6bd);
+--line:light-dark(#d5dbe6,#2c3750);--navy:#1e2840;--blue:#2c5fa8;--accent:#c8463c;--ok:#2f8a4b;--warn:#b7791f;--purple:#7a3fb0;--cream:#e8dcc0;
+--crit:light-dark(#f8d7da,#4a1f24);--imp:light-dark(#fff3cd,#45391a);--inf:light-dark(#d1e7dd,#183a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:8px 12px;min-height:40px}
+button.pri{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+button.red{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #5fd1ff;outline-offset:1px}
+select,input[type=text],input[type=password],textarea{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:16px;width:100%}
+h1,h2,h3,.px{font-family:"Pixelify Sans",system-ui,sans-serif;font-weight:700;letter-spacing:.01em}
+h2{font-size:22px;margin:0 0 8px}h3{font-size:17px;margin:14px 0 6px}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:13px}
+.mute{color:var(--mute)}.small{font-size:13px}
+header.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px max(2vw,12px);background:var(--navy);color:#e8ecf4}
+header.top h1{font-size:22px;margin:0 auto 0 0;display:flex;gap:10px;align-items:center}
+header.top h1 i{display:inline-block;width:18px;height:18px;background:var(--cream);box-shadow:inset -3px -3px 0 #c2b48f,inset 3px 3px 0 #173a2c}
+header.top button,header.top select{background:#2a3654;border-color:#3b4a70;color:#e8ecf4}
+header.top select{width:auto;max-width:260px}
+.wrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,1fr);gap:14px;padding:14px max(2vw,12px);max-width:1500px;margin:0 auto}
+.stage{background:#1e2840;border-radius:10px;overflow:hidden;position:relative}
+.scroller{overflow-x:auto;scroll-snap-type:none;-webkit-overflow-scrolling:touch}
+.room{position:relative;width:100%;aspect-ratio:400/264}
+.room canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;cursor:pointer;touch-action:pan-x pan-y}
+.tag{position:absolute;transform:translate(-50%,0);font:600 11px/1.2 "IBM Plex Sans",sans-serif;color:#fff;background:rgba(20,26,38,.82);padding:2px 6px;border-radius:4px;white-space:nowrap;pointer-events:none}
+.tag b{font-weight:600;color:#ffd35c}
+.steps{display:flex;gap:6px;flex-wrap:wrap;padding:10px;background:#18203a}
+.step{flex:1 1 120px;background:#243050;color:#cdd6e8;border-radius:6px;padding:6px 8px;font-size:12.5px;border-left:4px solid #3b4a70}
+.step b{display:block;font-family:"Pixelify Sans";font-size:14px;color:#fff}
+.step.run{border-color:#ffd35c}.step.ok{border-color:#57e06d}.step.wait{border-color:var(--accent);background:#3a2233}.step.err{border-color:#ff5b4d}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px;background:#18203a;border-top:1px solid #2a3654}
+.chip{display:flex;align-items:center;gap:6px;background:#243050;color:#e8ecf4;border:1px solid #3b4a70;font-size:13px;min-height:36px;padding:4px 10px}
+.dot{width:10px;height:10px;border-radius:2px;background:#7d879a;flex:none}
+.dot.reading{background:#5fa0ff}.dot.checking{background:#b07fe0}.dot.waiting{background:var(--accent)}.dot.done{background:#57e06d}.dot.working{background:#ffd35c}.dot.error{background:#ff5b4d}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;align-self:start;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
+.side .who{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.side .who canvas{width:48px;height:64px;image-rendering:pixelated;background:#2a3654;border-radius:6px}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--line)}
+.badge.Kritik,.badge.Critical{background:var(--crit)}.badge.Önemli,.badge.Major{background:var(--imp)}.badge.Bilgi{background:var(--inf)}
+.st-reading{background:#dbe8ff;color:#123}.st-checking{background:#eadcf7;color:#213}.st-waiting{background:#f8d7da;color:#311}.st-done{background:#d1e7dd;color:#132}.st-working{background:#fff3cd;color:#321}.st-error{background:#f8d7da;color:#311}.st-idle{background:var(--line)}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:7px 0;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{border:1px solid var(--line);border-radius:8px;padding:12px;margin:8px 0;background:var(--panel)}
+.card.dec{border-left:5px solid var(--accent)}
+.prog{font-size:13px;color:var(--mute);white-space:pre-wrap;max-height:120px;overflow:auto;background:var(--bg);border-radius:6px;padding:8px}
+/* overlays */
+.ov{position:fixed;inset:0;background:rgba(10,14,24,.55);display:none;z-index:20;padding:max(2vh,8px) max(2vw,8px)}
+.ov.on{display:flex;align-items:flex-start;justify-content:center}
+.sheet{background:var(--bg);border-radius:12px;width:min(1400px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
+.sheet.narrow{width:min(640px,100%)}
+.sheet>header{flex:none;display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+.sheet>header h2{margin:0 auto 0 0;font-size:20px}
+.sheet>.body{overflow:auto;padding:14px}
+.tabs{flex:none;display:flex;gap:4px;overflow-x:auto;padding:0 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;white-space:nowrap}
+.tabs button[aria-selected=true]{border-color:var(--accent);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--panel);font-size:12.5px;z-index:1}
+td.req{min-width:220px}td.int{min-width:240px}
+.srcbtn{display:block;text-align:left;font-size:12.5px;padding:4px 8px;min-height:32px;margin:2px 0;width:100%}
+.v-ok{color:var(--ok)}.v-fix{color:var(--warn)}.v-bad{color:var(--accent);font-weight:600}.v-vis{color:var(--purple)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:34px;padding:4px 8px;font-size:12.5px}
+.seg button[aria-pressed=true].t{background:var(--ok);color:#fff}.seg button[aria-pressed=true].d{background:var(--warn);color:#fff}.seg button[aria-pressed=true].a{background:var(--mute);color:#fff}
+.kv{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 10px;font-size:13.5px}
+.kv dt{color:var(--mute)}.kv dd{margin:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.filters select,.filters input{width:auto}
+.docview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.docview canvas{width:100%;border:1px solid var(--line);border-radius:6px;background:#fff}
+.doctext{white-space:pre-wrap;font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px;max-height:70vh;overflow:auto}
+mark{background:#ffd35c;color:#111}
+.note{border-left:4px solid var(--warn);background:var(--imp);padding:8px 10px;border-radius:4px;font-size:13.5px;margin:8px 0}
+.note.red{border-color:var(--accent);background:var(--crit)}.note.ok{border-color:var(--ok);background:var(--inf)}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:18px;text-align:center}
+.files li{display:flex;justify-content:space-between;gap:8px}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#141a26;color:#fff;padding:10px 14px;border-radius:8px;z-index:50;font-size:14px;max-width:90vw;display:none}
+.empty{padding:20px;text-align:center;color:var(--mute)}
+@media(max-width:980px){.wrap{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}}
+@media(max-width:600px){header.top h1{font-size:18px;width:100%}.sheet>header{flex-wrap:wrap}.sheet>header h2{flex:1 1 100%;font-size:18px}.sheet>header select{flex:1 1 40%}.room{width:760px}.tag{font-size:10px}.kv{grid-template-columns:minmax(0,1fr)}.docview{grid-template-columns:minmax(0,1fr)}
+ table.stack thead{display:none}table.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--line)}table.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.2em}table.stack td::before{content:attr(data-l);float:inline-start;width:6.8em;margin-inline-start:-7.2em;color:var(--mute);font-size:12px}table.stack td:empty{display:none}td.req,td.int{min-width:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script src="lib/jszip.min.js"></script>
+<script src="lib/docx.iife.js" defer></script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('table.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').querySelector('thead tr')?.cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <h1><i aria-hidden="true"></i>Doğan Mühendislik Ofisi</h1>
+  <label class="small" for="projSel" style="position:absolute;left:-9999px">Proje</label>
+  <select id="projSel" aria-label="Proje seç"><option value="">Proje yok</option></select>
+  <button id="btnNew" class="pri">Belge yükle</button>
+  <button id="btnWork">Çalışma görünümü</button>
+  <button id="btnData">Veri akışı</button>
+  <button id="btnSettings">Ayarlar</button>
+</header>
+
+<main class="wrap">
+  <section>
+    <div class="stage">
+      <div class="scroller" id="scroller">
+        <div class="room" id="room"><canvas id="office" aria-label="Piksel ofis: çalışana dokunun"></canvas></div>
+      </div>
+      <div class="steps" id="steps" aria-label="Akış durumu"></div>
+      <div class="chips" id="chips" aria-label="Çalışanlar"></div>
+    </div>
+    <p class="small mute" style="margin:8px 2px">Ofisteki durumlar gerçek görev kaydından gelir. Bir çalışana dokunun; masasında ne yaptığı sağda açılır. Örnek belgeler kurgusaldır.</p>
+  </section>
+  <aside class="side" id="side" aria-live="polite"></aside>
+</main>
+
+<!-- workspace -->
+<div class="ov" id="ovWork" role="dialog" aria-modal="true" aria-labelledby="wkTitle">
+  <div class="sheet">
+    <header><h2 id="wkTitle">Çalışma görünümü</h2>
+      <select id="outLang" aria-label="Çıktı dili" style="width:auto"><option value="tr">Çıktı: Türkçe</option><option value="en">Output: English</option></select>
+      <button id="dlX" class="pri">Excel indir</button><button id="dlW" class="pri">Word indir</button><button data-close>Kapat</button></header>
+    <nav class="tabs" role="tablist" id="wkTabs"></nav>
+    <div class="body" id="wkBody"></div>
+  </div>
+</div>
+<!-- upload -->
+<div class="ov" id="ovUp" role="dialog" aria-modal="true" aria-labelledby="upTitle">
+  <div class="sheet narrow"><header><h2 id="upTitle">Belge yükle ve analizi başlat</h2><button data-close>Kapat</button></header>
+    <div class="body">
+      <div id="sampleBox"></div>
+      <label for="pName"><b>Proje adı</b></label>
+      <input id="pName" type="text" placeholder="ör. ES-01 MIZ CW-3 RFQ">
+      <div class="drop" style="margin-top:10px"><p style="margin:0 0 8px">Şartname PDF'i, BOQ Excel'i, datasheet ve ek belgeleri birlikte seçin.</p>
+        <input id="fileIn" type="file" multiple accept=".pdf,.xlsx,.xlsm,.csv,.txt,application/pdf"></div>
+      <ul class="clean files" id="fileList"></ul>
+      <label for="ctxNote" style="display:block;margin-top:10px"><b>Not (isteğe bağlı)</b></label>
+      <textarea id="ctxNote" rows="2" placeholder="ör. Mevcut tesis, Wilo India'dan seçim alınacak..."></textarea>
+      <div id="preflight"></div>
+      <div class="row" style="margin-top:12px"><button id="btnStart" class="pri" disabled>Belgeleri oku ve gönderim önizlemesini göster</button></div>
+    </div></div>
+</div>
+<!-- settings -->
+<div class="ov" id="ovSet" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+  <div class="sheet narrow"><header><h2 id="setTitle">Ayarlar</h2><button data-close>Kapat</button></header><div class="body" id="setBody"></div></div>
+</div>
+<!-- data flow -->
+<div class="ov" id="ovData" role="dialog" aria-modal="true" aria-labelledby="dataTitle">
+  <div class="sheet narrow"><header><h2 id="dataTitle">Veri akışı</h2><button data-close>Kapat</button></header><div class="body" id="dataBody"></div></div>
+</div>
+<!-- source viewer -->
+<div class="ov" id="ovSrc" role="dialog" aria-modal="true" aria-labelledby="srcTitle">
+  <div class="sheet"><header><h2 id="srcTitle">Kaynak</h2><button data-close>Kapat</button></header><div class="body" id="srcBody"></div></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
